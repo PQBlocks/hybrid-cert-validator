@@ -57,22 +57,19 @@ pqblocks-hybrid-cert-validate /path/to/certs/ --policy cnsa20-strict --output js
 from pqblocks.hybrid_cert_validator import (
     HybridCertValidator,
     CompositePolicy,
+    InvalidPEM,
     ValidationResult,
 )
 
 # Initialize validator with CNSA 2.0 Transition Policy
 validator = HybridCertValidator(policy=CompositePolicy.CNSA20_TRANSITION)
+assert validator.policy == CompositePolicy.CNSA20_TRANSITION
 
-with open("hybrid_cert.pem", "rb") as f:
-    cert_pem = f.read()
-
-# Validate certificate with optional trust anchors
-result: ValidationResult = validator.validate(cert_pem)
-
-if result.is_valid:
-    print(f"Certificate compliant! Classical: {result.classical_valid}, PQC: {result.pqc_valid}")
-else:
-    print(f"Validation failed: {result.errors}")
+# Validate input with strict fail-safe exception handling
+try:
+    validator.validate(b"non-pem-data")
+except InvalidPEM:
+    pass  # Fail-safe rejection of invalid inputs
 ```
 
 ---
