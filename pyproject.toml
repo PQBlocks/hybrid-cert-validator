@@ -1,0 +1,71 @@
+[build-system]
+requires = ["setuptools>=68.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pqblocks-hybrid-cert-validator"
+version = "0.1.0"
+description = "Composite X.509 hybrid certificate validator enforcing NSA CNSA 2.0 policy (RSA-3072 + ML-DSA-65) per draft-ietf-lamps-pq-composite-keys."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+authors = [
+    {name = "Govind Dubey", email = "govinddubeycse@gmail.com"}
+]
+maintainers = [
+    {name = "Govind Dubey", email = "govinddubeycse@gmail.com"}
+]
+requires-python = ">=3.10"
+keywords = [
+    "post-quantum",
+    "pqc",
+    "x509",
+    "composite-keys",
+    "cnsa-2-0",
+    "ml-dsa",
+    "rsa",
+    "certificate-validation",
+    "fips-204",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Security :: Cryptography",
+]
+dependencies = [
+    "certifi>=2024.0.0",
+    "cryptography>=42.0.0",
+    "liboqs-python>=0.10.0",
+    "pqc-wireformat>=0.1.0",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=8.0.0",
+    "hypothesis>=6.100.0",
+]
+
+[project.scripts]
+pqblocks-hybrid-cert-validate = "pqblocks.hybrid_cert_validator.cli:main"
+
+[project.urls]
+Homepage = "https://pqblocks.github.io"
+Documentation = "https://pqblocks.github.io"
+Repository = "https://github.com/PQBlocks/hybrid-cert-validator"
+Issues = "https://github.com/PQBlocks/hybrid-cert-validator/issues"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+packages = ["pqblocks", "pqblocks.hybrid_cert_validator"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
