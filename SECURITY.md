@@ -19,7 +19,7 @@ Open a private advisory report:
 👉 **[https://github.com/PQBlocks/hybrid-cert-validator/security/advisories/new](https://github.com/PQBlocks/hybrid-cert-validator/security/advisories/new)**
 
 ### 2. Direct Author Contact
-- **Author:** Govind Dubey (`govinddubeycse@gmail.com`)
+- **Author:** Govind Dubey (`govinddubeycse+pqblocks@gmail.com`)
 - **Issues:** [https://github.com/PQBlocks/hybrid-cert-validator/issues](https://github.com/PQBlocks/hybrid-cert-validator/issues)
 
 Please avoid posting unredacted exploit certificates or proof-of-concept exploits in public issue discussions.

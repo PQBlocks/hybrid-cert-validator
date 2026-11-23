@@ -9,10 +9,10 @@ description = "Composite X.509 hybrid certificate validator enforcing NSA CNSA 2
 readme = "README.md"
 license = {text = "Apache-2.0"}
 authors = [
-    {name = "Govind Dubey", email = "govinddubeycse@gmail.com"}
+    {name = "Govind Dubey", email = "govinddubeycse+pqblocks@gmail.com"}
 ]
 maintainers = [
-    {name = "Govind Dubey", email = "govinddubeycse@gmail.com"}
+    {name = "Govind Dubey", email = "govinddubeycse+pqblocks@gmail.com"}
 ]
 requires-python = ">=3.10"
 keywords = [
