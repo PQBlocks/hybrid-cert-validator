@@ -78,6 +78,50 @@ except InvalidPEM:
 
 ---
 
+## Architecture
+
+```mermaid
+flowchart TD
+    Caller["Python API / CLI (cli.py) / Batch Stream (batch.py)"] --> Validator["HybridCertValidator.validate() (validator.py)"]
+    Validator --> SizeGate["1 MiB DoS Check + PEM Parse (cryptography.x509)"]
+    SizeGate --> PolicyMod["Policy Checks (policy.py: CompositePolicy.CNSA20_TRANSITION)"]
+    PolicyMod --> ClassicalCheck["Classical Half: RSA-3072 Minimum"]
+    PolicyMod --> PqcExt["PQC Co-Key Extension (OID 2.16.840.1.114027.80.5.1.1, 1952B ML-DSA-65)"]
+    Validator --> SigSplit["_split_composite_signature() -> rsa_sig || mldsa_sig (3309B)"]
+    Validator --> Anchors["Trust Anchors (explicit PEM list or certifi _parse_anchor_cached)"]
+    SigSplit --> DualVerify{"Dual Signature Verification over TBS"}
+    Anchors --> DualVerify
+    DualVerify -->|"RSA PKCS1v15 SHA-256"| RSAVerify["cryptography RSA verify()"]
+    DualVerify -->|"ML-DSA-65"| PQCVerify["pqc_wireformat.MLDSAWrapper.verify() (liboqs)"]
+    RSAVerify --> Result["ValidationResult (result.py) / JSONL Evidence"]
+    PQCVerify --> Result
+```
+
+```mermaid
+sequenceDiagram
+    participant App as "Caller / batch.py"
+    participant Val as "HybridCertValidator (validator.py)"
+    participant X509 as "cryptography.x509"
+    participant MLDSA as "MLDSAWrapper (liboqs)"
+
+    App->>Val: "validate(cert_pem, trust_anchors)"
+    Val->>Val: "Check len(cert_pem) <= 1048576 (1 MiB)"
+    Val->>X509: "load_pem_x509_certificate(cert_pem)"
+    Val->>Val: "Check UTC validity, RSA >= 3072 bits, and 1952B ML-DSA-65 co-key extension"
+    Val->>Val: "_split_composite_signature(cert.signature) -> rsa_sig, mldsa_sig"
+    loop "For each matching issuer in trust_anchors"
+        Val->>X509: "a_pub.verify(rsa_sig, tbs, PKCS1v15, SHA256)"
+        Val->>MLDSA: "MLDSAWrapper.verify(tbs, mldsa_sig, a_cokey, 'ML-DSA-65')"
+    end
+    alt "Both RSA and ML-DSA-65 verify"
+        Val-->>App: "ValidationResult (verified=True)"
+    else "Missing anchor, policy breach, or invalid signature"
+        Val-->>App: "Raise InvalidPEM / InvalidKey / PolicyViolation / VerificationError"
+    end
+```
+
+---
+
 ## API Reference
 
 The primary module is `pqblocks.hybrid_cert_validator`.
