@@ -3,6 +3,8 @@
 [![Status: Stable](https://img.shields.io/badge/status-Stable-059669.svg)](https://pqblocks.github.io)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Python: >=3.10](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-blue)](https://pypi.org/project/pqblocks-hybrid-cert-validator/)
+[![PyPI version](https://img.shields.io/pypi/v/pqblocks-hybrid-cert-validator.svg)](https://pypi.org/project/pqblocks-hybrid-cert-validator/)
+[![Docs](https://img.shields.io/badge/docs-pqblocks.github.io-059669.svg)](https://pqblocks.github.io/packages/hybrid-cert-validator/)
 
 High-assurance composite X.509 hybrid certificate validator enforcing **NSA CNSA 2.0** transition and strict policies (**RSA-3072 + ML-DSA-65**) per **draft-ietf-lamps-pq-composite-keys §5**.
 
@@ -36,6 +38,8 @@ Install via pip:
 ```bash
 pip install pqblocks-hybrid-cert-validator
 ```
+
+Package & documentation: [PyPI (`pqblocks-hybrid-cert-validator`)](https://pypi.org/project/pqblocks-hybrid-cert-validator/) · [PQBlocks Docs](https://pqblocks.github.io/packages/hybrid-cert-validator/)
 
 ---
 
