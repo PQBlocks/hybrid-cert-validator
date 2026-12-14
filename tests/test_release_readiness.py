@@ -150,7 +150,7 @@ def test_openssl_classical_chain_agreement(tmp_path):
 def test_cleanroom_install_import():
     """Build the wheel, install into a fresh venv, import package + console script.
 
-    Third-party dependencies (cryptography, pqc-wireformat, liboqs-python) are
+    Third-party dependencies (cryptography, pqblocks-wire, liboqs-python) are
     provided through the product env via a .pth file — the factory's documented
     release model (build system: "third-party deps come from the product env
     through a .pth"; wheels install --no-index --no-deps).

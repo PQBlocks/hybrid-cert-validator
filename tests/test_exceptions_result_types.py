@@ -247,7 +247,7 @@ def test_evidence_bundle_validation_section():
     )
     validation = result.evidence_bundle()["validation"]
     assert validation["overall_valid"] is True
-    assert validation["validator_version"] == "0.1.0"
+    assert validation["validator_version"] == "0.1.1"
     assert ISO_UTC.match(validation["timestamp"])
 
 

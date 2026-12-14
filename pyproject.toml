@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pqblocks-hybrid-cert-validator"
-version = "0.1.0"
+version = "0.1.1"
 description = "Composite X.509 hybrid certificate validator enforcing NSA CNSA 2.0 policy (RSA-3072 + ML-DSA-65) per draft-ietf-lamps-pq-composite-keys."
 readme = "README.md"
 license = {text = "Apache-2.0"}
@@ -14,7 +14,7 @@ authors = [
 maintainers = [
     {name = "Govind Dubey", email = "govinddubeycse+pqblocks@gmail.com"}
 ]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 keywords = [
     "post-quantum",
     "pqc",
@@ -33,7 +33,6 @@ classifiers = [
     "License :: OSI Approved :: Apache Software License",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
@@ -44,7 +43,7 @@ dependencies = [
     "certifi>=2024.0.0",
     "cryptography>=42.0.0",
     "liboqs-python>=0.10.0",
-    "pqc-wireformat>=0.1.0",
+    "pqblocks-wire>=0.1.0",
 ]
 
 [project.optional-dependencies]

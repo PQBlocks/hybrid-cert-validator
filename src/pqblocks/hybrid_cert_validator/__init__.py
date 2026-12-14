@@ -5,7 +5,7 @@ classical (RSA-3072) and post-quantum (ML-DSA-65) signatures, per
 draft-ietf-lamps-pq-composite-keys §5.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 # Public API - will be fleshed out in subsequent slices
 from .errors import (

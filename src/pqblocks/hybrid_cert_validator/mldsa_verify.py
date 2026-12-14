@@ -1,7 +1,7 @@
 """ML-DSA verify utility for official vector testing (S6 support)."""
 import oqs
 
-from pqc_wireformat import MLDSAWrapper
+from pqblocks_wire import MLDSAWrapper
 
 # FIPS 204 (final, 2024-08-13) Table 2 — sizes (in bytes) of ML-DSA keys/signatures.
 _PARAMETER_SETS = {
@@ -19,7 +19,7 @@ def verify_mldsa(
     context: bytes = b"",
 ) -> bool:
     """
-    Run ML-DSA verification via the maintained library (liboqs via pqc_wireformat).
+    Run ML-DSA verification via the maintained library (liboqs via pqblocks_wire).
 
     This is the delegated ML-DSA verify primitive used by the official-vector
     harness (S6). The product never re-implements FIPS 204.
@@ -56,7 +56,7 @@ def verify_mldsa(
 
     try:
         if context:
-            # pqc_wireformat.MLDSAWrapper.verify has no context argument;
+            # pqblocks_wire.MLDSAWrapper.verify has no context argument;
             # the same maintained primitive (oqs.Signature) exposes FIPS 204
             # §5 context-string verification via verify_with_ctx_str.
             sig_obj = oqs.Signature(parameter_set)

@@ -32,7 +32,7 @@ from cryptography.hazmat.primitives.asymmetric import ec, padding, rsa
 from cryptography.x509.oid import NameOID
 from cryptography.x509 import UnrecognizedExtension
 
-from pqc_wireformat import generate_mldsa_keypair, sign_mldsa
+from pqblocks_wire import generate_mldsa_keypair, sign_mldsa
 
 COMPOSITE_COKEY_OID = x509.ObjectIdentifier("2.16.840.1.114027.80.5.1.1")
 

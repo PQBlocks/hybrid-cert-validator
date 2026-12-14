@@ -11,7 +11,7 @@ Composition (no primitives are re-implemented):
 - pyca/cryptography `x509` parses the certificate and verifies the RSA
   chain (RFC 5280; spec §1 table).
 - ML-DSA-65 verification is delegated to liboqs through the installed
-  `pqc_wireformat.MLDSAWrapper.verify` wrapper (the spec's named
+  `pqblocks_wire.MLDSAWrapper.verify` wrapper (the spec's named
   `pqblocks.core.MLDSA65` is NOT installed in the factory env; see
   report-IMPLEMENT-S4.md §5 for the disclosed substitution and reason).
 - The composite co-key rides in an X.509 extension with OID
@@ -41,12 +41,12 @@ from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import padding, rsa
 from cryptography.x509.oid import ObjectIdentifier
 
-# liboqs-python (pulled in transitively by pqc_wireformat) logs an import-time
+# liboqs-python (pulled in transitively by pqblocks_wire) logs an import-time
 # banner to stdout; the CLI's stdout contract (spec §1.4: stdout carries only the
 # JSON payload) requires routing third-party import noise to stderr. The StreamHandler
 # binds the redirect target at import time, so this covers the process lifetime.
 with contextlib.redirect_stdout(sys.stderr):
-    from pqc_wireformat import MLDSAWrapper
+    from pqblocks_wire import MLDSAWrapper
 
 from .errors import (
     InvalidPEM,

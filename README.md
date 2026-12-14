@@ -2,7 +2,7 @@
 
 [![Status: Stable](https://img.shields.io/badge/status-Stable-059669.svg)](https://pqblocks.github.io)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
-[![Python: >=3.10](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-blue)](https://pypi.org/project/pqblocks-hybrid-cert-validator/)
+[![Python: >=3.11](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-blue)](https://pypi.org/project/pqblocks-hybrid-cert-validator/)
 [![PyPI version](https://img.shields.io/pypi/v/pqblocks-hybrid-cert-validator.svg)](https://pypi.org/project/pqblocks-hybrid-cert-validator/)
 [![Docs](https://img.shields.io/badge/docs-pqblocks.github.io-059669.svg)](https://pqblocks.github.io/packages/hybrid-cert-validator/)
 
@@ -92,7 +92,7 @@ flowchart TD
     SigSplit --> DualVerify{"Dual Signature Verification over TBS"}
     Anchors --> DualVerify
     DualVerify -->|"RSA PKCS1v15 SHA-256"| RSAVerify["cryptography RSA verify()"]
-    DualVerify -->|"ML-DSA-65"| PQCVerify["pqc_wireformat.MLDSAWrapper.verify() (liboqs)"]
+    DualVerify -->|"ML-DSA-65"| PQCVerify["pqblocks_wire.MLDSAWrapper.verify() (liboqs)"]
     RSAVerify --> Result["ValidationResult (result.py) / JSONL Evidence"]
     PQCVerify --> Result
 ```

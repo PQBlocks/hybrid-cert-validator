@@ -1,6 +1,6 @@
 """S3 slice tests: Composite SPKI decode binding.
 
-Tests the `_composite.py` wrapper around `pqc_wireformat.CompositePublicKey.deserialize`
+Tests the `_composite.py` wrapper around `pqblocks_wire.CompositePublicKey.deserialize`
 with length/tag/trailing-byte checks and `InvalidKey` translation.
 Also tests the vendored OIDs module `oids.py`.
 """
@@ -18,11 +18,11 @@ from pqblocks.hybrid_cert_validator.errors import InvalidKey
 
 
 class TestDecodeCompositePublicKey:
-    """Tests for decode_composite_public_key wrapping pqc_wireformat.deserialize."""
+    """Tests for decode_composite_public_key wrapping pqblocks_wire.deserialize."""
 
     def test_trailing_bytes_raises_invalid_key(self):
         """Trailing bytes after valid composite key must raise InvalidKey."""
-        from pqc_wireformat import CompositePublicKey as WireCompositeKey
+        from pqblocks_wire import CompositePublicKey as WireCompositeKey
 
         mldsa_pk = b"M" * 1952
         ed25519_pk = b"E" * 32
@@ -37,7 +37,7 @@ class TestDecodeCompositePublicKey:
 
     def test_truncated_raises_invalid_key(self):
         """Truncated composite key wire format must raise InvalidKey."""
-        from pqc_wireformat import CompositePublicKey as WireCompositeKey
+        from pqblocks_wire import CompositePublicKey as WireCompositeKey
 
         mldsa_pk = b"M" * 1952
         ed25519_pk = b"E" * 32
@@ -61,7 +61,7 @@ class TestDecodeCompositePublicKey:
 
     def test_valid_fixture_round_trip(self):
         """Valid composite public key wire format must decode and round-trip."""
-        from pqc_wireformat import CompositePublicKey as WireCompositeKey
+        from pqblocks_wire import CompositePublicKey as WireCompositeKey
 
         mldsa_pk = b"M" * 1952
         ed25519_pk = b"E" * 32

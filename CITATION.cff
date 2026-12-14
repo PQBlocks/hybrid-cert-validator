@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "pqblocks-hybrid-cert-validator"
-version: "0.1.0"
+version: "0.1.1"
 license: Apache-2.0
 repository-code: "https://github.com/PQBlocks/hybrid-cert-validator"
 authors:

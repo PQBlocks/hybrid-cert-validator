@@ -1,6 +1,6 @@
 """Composite SPKI decode binding (S3 slice).
 
-Wraps `pqc_wireformat.CompositePublicKey.deserialize` with length/tag/trailing-byte
+Wraps `pqblocks_wire.CompositePublicKey.deserialize` with length/tag/trailing-byte
 checks and translates `ValueError`/`TypeError` to `InvalidKey` per spec §1.5.
 """
 from __future__ import annotations
@@ -8,7 +8,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
-from pqc_wireformat import CompositePublicKey as WireCompositeKey
+from pqblocks_wire import CompositePublicKey as WireCompositeKey
 
 from .errors import InvalidKey
 
@@ -27,7 +27,7 @@ _ED25519_PUBLIC_KEY_SIZE = 32
 class CompositePublicKey:
     """Composite public key containing ML-DSA-65 and Ed25519 public keys.
 
-    This is a thin wrapper around `pqc_wireformat.CompositePublicKey` that
+    This is a thin wrapper around `pqblocks_wire.CompositePublicKey` that
     enforces size invariants for the CNSA 2.0 profile.
     """
 
@@ -59,7 +59,7 @@ def decode_composite_public_key(data: bytes) -> CompositePublicKey:
     """Decode composite public key from wire format with strict checks.
 
     Args:
-        data: Wire-format bytes from `pqc_wireformat.CompositePublicKey.serialize()`.
+        data: Wire-format bytes from `pqblocks_wire.CompositePublicKey.serialize()`.
 
     Returns:
         `CompositePublicKey` wrapper with validated key sizes.

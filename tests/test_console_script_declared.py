@@ -34,8 +34,8 @@ def test_console_script_declared():
         f"Expected project name 'pqblocks-hybrid-cert-validator', got {project.get('name')}"
     )
     requires_python = project.get("requires-python", "")
-    assert ">=3.10" in requires_python, (
-        f"Expected requires-python to include '>=3.10', got '{requires_python}'"
+    assert ">=3.11" in requires_python, (
+        f"Expected requires-python to include '>=3.11', got '{requires_python}'"
     )
     assert project.get("license") is not None or "license" in project.get("classifiers", []) or any(
         c.startswith("License ::") for c in project.get("classifiers", [])
